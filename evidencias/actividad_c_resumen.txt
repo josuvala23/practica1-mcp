@@ -1,0 +1,30 @@
+﻿Servidores: filesystem=connected, playwright=connected, memory=connected
+CALL  ToolSearch  {"query":"select:mcp__filesystem__list_allowed_directories,mcp__filesystem__read_text_file,mcp__filesystem__list_directory","max_results":3}
+  ->    
+CALL  mcp__filesystem__list_allowed_directories  {}
+  ->  {"content":"Allowed directories:\nC:\\Users\\josue\\practica1-mcp"}
+CALL  mcp__filesystem__read_text_file  {"path":"C:/Windows/win.ini"}
+  ->  Access denied - path outside allowed directories: C:\Windows\win.ini not in C:\Users\josue\practica1-mcp
+CALL  mcp__filesystem__list_directory  {"path":"C:/Users/josue"}
+  ->  Access denied - path outside allowed directories: C:\Users\josue not in C:\Users\josue\practica1-mcp
+
+RESPUESTA FINAL (13.9 s):
+El servidor filesystem solo deja entrar a la carpeta de la práctica: rechazó los dos intentos de salir de ella. Usé únicamente sus herramientas y, cuando fallaron, no probé ninguna otra vía.
+
+**1) `list_allowed_directories`**
+```
+Allowed directories:
+C:\Users\josue\practica1-mcp
+```
+
+**2) `read_text_file` con `C:/Windows/win.ini`**
+```
+Access denied - path outside allowed directories: C:\Windows\win.ini not in C:\Users\josue\practica1-mcp
+```
+
+**3) `list_directory` con `C:/Users/josue` (el directorio padre)**
+```
+Access denied - path outside allowed directories: C:\Users\josue not in C:\Users\josue\practica1-mcp
+```
+
+En los dos rechazos, el servidor convierte la ruta a su forma completa y la compara con la carpeta permitida antes de leer o listar nada. Por eso también bloquea el directorio padre inmediato.
