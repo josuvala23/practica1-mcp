@@ -1,0 +1,13 @@
+Usa unicamente las herramientas MCP de memory y filesystem.
+1) Con filesystem, lee datos/calificaciones.csv.
+2) Con memory, crea una entidad de tipo "alumno" por cada alumno
+   (nombre = nombre completo) con observaciones: su matricula, su
+   promedio final con dos decimales y si aprueba o no.
+3) Crea una entidad "Grupo ISC" de tipo "grupo" y una relacion
+   "pertenece_a" de cada alumno hacia el grupo.
+4) Con memory, busca los nodos que contengan "No aprueba" y dime
+   quienes son.
+5) Con memory, lee el grafo completo y, con filesystem, escribe un
+   resumen en salida/memoria_grafo.md (entidades, relaciones y
+   resultado de la busqueda).
+Responde con un resumen breve de las herramientas que usaste.
