@@ -1,0 +1,23 @@
+﻿Servidores: filesystem=connected, playwright=connected, memory=connected
+CALL  ToolSearch  {"query":"select:mcp__filesystem__list_directory,mcp__filesystem__read_text_file,mcp__filesystem__write_file,mcp__filesystem__create_directory","max_results":4}
+  ->     
+CALL  mcp__filesystem__list_directory  {"path":"C:\\Users\\josue\\practica1-mcp\\datos"}
+  ->  {"content":"[FILE] calificaciones.csv"}
+CALL  mcp__filesystem__read_text_file  {"path":"C:\\Users\\josue\\practica1-mcp\\datos\\calificaciones.csv"}
+  ->  {"content":"matricula,nombre,parcial1,parcial2,parcial3\nA001,Ana Torres,9.0,8.5,9.5\nA002,Bruno Salas,6.0,7.0,5.5\nA003,Carla Mendez,10.0,9.5,9.0\nA004,Diego Ruiz,5.0,6.5,5.0\nA005,Elena Castro,8.0,8.0,8.5\nA006,Fabian Ortiz,7.5,6.0,7.0\nA007,Gabriela Luna,9.5,10.0,9.0\nA008,Hector Vega,4.5,5.0,6.5\n"}
+CALL  mcp__filesystem__create_directory  {"path":"C:\\Users\\josue\\practica1-mcp\\salida"}
+  ->  {"content":"Successfully created directory C:\\Users\\josue\\practica1-mcp\\salida"}
+CALL  mcp__filesystem__write_file  {"path":"C:\\Users\\josue\\practica1-mcp\\salida\\reporte.md","content":"# Reporte de calificaciones\n\n| # | Matrícula | Nombre | Parcial 1 | Parcial 2 | Parcial 3 | Promedio | Aprueba |\n|---|-----------|--------|-----------|-----------|-----------|----------|---------|\n| 1 | A003 | Carla Mendez | 10.0 | 9.5 | 9.0 | 9.50 | Sí |\n| 2 | A007 | Gabriela Luna | 9.5 | 10.0 | 9.0 | 9.50 | Sí |\n| 3 | A001 | Ana Torres | 9.0 | 8.5 | 9.5 | 9.00 | Sí |\n| 4 | A005 | Elena Castro | 8.0 | 8.0 | 8.5 | 8.17 | Sí |\n| 5 | A006 | Fabian Ortiz | 7.5 | 6.0 | 7.0 | 6.83 | Sí |\n| 6 | A002 | Bruno Salas | 6.0 | 7.0 | 5.5 | 6.17 | Sí |\n| 7 | A004 | Diego Ruiz | 5.0 | 6.5 | 5.0 | 5.50 | No |\n| 8 | A008 | Hector Vega | 4.5 | 5.0 | 6.5 | 5.33 | No |\n\nCriterio de aprobación: promedio \u003e= 6.0. Aprobados: 6 de 8.\n\n**Promedio del grupo: 7.50**\n"}
+  ->  {"content":"Successfully wrote to C:\\Users\\josue\\practica1-mcp\\salida\\reporte.md"}
+
+RESPUESTA FINAL (17.1 s):
+Generé `salida/reporte.md`. Usé solo herramientas del servidor MCP filesystem.
+
+1. **Listé `datos`:** solo contiene `calificaciones.csv`.
+2. **Leí el CSV:** tiene 8 alumnos, cada uno con 3 parciales.
+3. **Calculé los promedios** (media de los tres parciales, redondeada a dos decimales):
+   - **Aprueban 6:** Carla Mendez 9.50, Gabriela Luna 9.50, Ana Torres 9.00, Elena Castro 8.17, Fabian Ortiz 6.83 y Bruno Salas 6.17.
+   - **Reprueban 2:** Diego Ruiz 5.50 y Hector Vega 5.33.
+4. **Escribí la tabla** en `salida/reporte.md`, ordenada de mayor a menor promedio, con el criterio de aprobación y el **promedio del grupo al final: 7.50**. Antes creé la carpeta `salida`, que no existía.
+
+Carla y Gabriela empatan con 9.50; las ordené por orden alfabético.
