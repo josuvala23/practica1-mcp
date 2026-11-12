@@ -1,0 +1,17 @@
+{"type":"entity","name":"Ana Torres","entityType":"alumno","observations":["Matricula: A001","Promedio final: 9.00","Aprueba"]}
+{"type":"entity","name":"Bruno Salas","entityType":"alumno","observations":["Matricula: A002","Promedio final: 6.17","Aprueba"]}
+{"type":"entity","name":"Carla Mendez","entityType":"alumno","observations":["Matricula: A003","Promedio final: 9.50","Aprueba"]}
+{"type":"entity","name":"Diego Ruiz","entityType":"alumno","observations":["Matricula: A004","Promedio final: 5.50","No aprueba"]}
+{"type":"entity","name":"Elena Castro","entityType":"alumno","observations":["Matricula: A005","Promedio final: 8.17","Aprueba"]}
+{"type":"entity","name":"Fabian Ortiz","entityType":"alumno","observations":["Matricula: A006","Promedio final: 6.83","Aprueba"]}
+{"type":"entity","name":"Gabriela Luna","entityType":"alumno","observations":["Matricula: A007","Promedio final: 9.50","Aprueba"]}
+{"type":"entity","name":"Hector Vega","entityType":"alumno","observations":["Matricula: A008","Promedio final: 5.33","No aprueba"]}
+{"type":"entity","name":"Grupo ISC","entityType":"grupo","observations":["Grupo de Ingenieria en Sistemas Computacionales","8 alumnos"]}
+{"type":"relation","from":"Ana Torres","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Bruno Salas","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Carla Mendez","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Diego Ruiz","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Elena Castro","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Fabian Ortiz","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Gabriela Luna","to":"Grupo ISC","relationType":"pertenece_a"}
+{"type":"relation","from":"Hector Vega","to":"Grupo ISC","relationType":"pertenece_a"}

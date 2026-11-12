@@ -1,0 +1,45 @@
+﻿Servidores: filesystem=connected, playwright=connected, memory=connected
+CALL  ToolSearch  {"query":"select:mcp__filesystem__read_text_file,mcp__filesystem__write_file,mcp__memory__create_entities,mcp__memory__create_relations,mcp__memory__search_nodes,mcp__memory__read_graph,mcp__filesystem__list_allowed_directories","max_results":10}
+  ->        
+CALL  mcp__filesystem__read_text_file  {"path":"C:\\Users\\josue\\practica1-mcp\\datos\\calificaciones.csv"}
+  ->  {"content":"matricula,nombre,parcial1,parcial2,parcial3\nA001,Ana Torres,9.0,8.5,9.5\nA002,Bruno Salas,6.0,7.0,5.5\nA003,Carla Mendez,10.0,9.5,9.0\nA004,Diego Ruiz,5.0,6.5,5.0\nA005,Elena Castro,8.0,8.0,8.5\nA006,Fabian Ortiz,7.5,6.0,7.0\nA007,Gabriela Luna,9.5,10.0,9.0\nA008,Hector Vega,4.5,5.0,6.5\n"}
+CALL  mcp__filesystem__read_text_file  {"path":"C:\\Users\\josue\\practica1-mcp\\CLAUDE.md"}
+  ->  ENOENT: no such file or directory, lstat 'C:\Users\josue\practica1-mcp\CLAUDE.md'
+CALL  ToolSearch  {"query":"select:mcp__filesystem__directory_tree,mcp__filesystem__search_files","max_results":2}
+  ->   
+CALL  mcp__filesystem__directory_tree  {"path":"C:\\Users\\josue\\practica1-mcp","excludePatterns":[".git","node_modules"]}
+  ->  {"content":"[\n  {\n    \"name\": \".gitignore\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \".mcp.json\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \".playwright-mcp\",\n    \"type\": \"directory\",\n    \"children\": [\n      {\n        \"name\": \"console-2026-11-12T04-04-58-649Z.log\",\n        \"type\": \"file\"\n      },\n      {\n        \"name\": \"page-2026-11-12T04-05-00-...
+CALL  mcp__filesystem__read_text_file  {"path":"C:\\Users\\josue\\practica1-mcp\\salida\\reporte.md"}
+  ->  {"content":"# Reporte de calificaciones\n\n| # | Matrícula | Nombre | Parcial 1 | Parcial 2 | Parcial 3 | Promedio | Aprueba |\n|---|-----------|--------|-----------|-----------|-----------|----------|---------|\n| 1 | A003 | Carla Mendez | 10.0 | 9.5 | 9.0 | 9.50 | Sí |\n| 2 | A007 | Gabriela Luna | 9.5 | 10.0 | 9.0 | 9.50 | Sí |\n| 3 | A001 | Ana Torres | 9.0 | 8.5 | 9.5 | 9.00 | Sí |\n| 4 | A00...
+CALL  mcp__memory__create_entities  {"entities":[{"name":"Ana Torres","entityType":"alumno","observations":["Matricula: A001","Promedio final: 9.00","Aprueba"]},{"name":"Bruno Salas","entityType":"alumno","observations":["Matricula: A002","Promedio final: 6.17","Aprueba"]},{"name":"Carla Mendez","entityType":"alumno","observations":["Matricula: A003","Promedio final: 9.50","Aprueba"]},{"name":"Diego Ruiz","entityType":"alumno","observations":["Matricula: A004","Promedio final: 5.50","No aprueba"]},{"name":"Elena Castro","entityType":"alumno","observations":["Matricula: A005","Promedio final: 8.17","Aprueba"]},{"name":"Fabian Ortiz","entityType":"alumno","observations":["Matricula: A006","Promedio final: 6.83","Aprueba"]},{"name":"Gabriela Luna","entityType":"alumno","observations":["Matricula: A007","Promedio final: 9.50","Aprueba"]},{"name":"Hector Vega","entityType":"alumno","observations":["Matricula: A008","Promedio final: 5.33","No aprueba"]},{"name":"Grupo ISC","entityType":"grupo","observations":["Grupo de Ingenieria en Sistemas Computacionales","8 alumnos"]}]}
+  ->  {"entities":[{"name":"Ana Torres","entityType":"alumno","observations":["Matricula: A001","Promedio final: 9.00","Aprueba"]},{"name":"Bruno Salas","entityType":"alumno","observations":["Matricula: A002","Promedio final: 6.17","Aprueba"]},{"name":"Carla Mendez","entityType":"alumno","observations":["Matricula: A003","Promedio final: 9.50","Aprueba"]},{"name":"Diego Ruiz","entityType":"alumno","obse...
+CALL  mcp__memory__create_relations  {"relations":[{"from":"Ana Torres","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Bruno Salas","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Carla Mendez","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Diego Ruiz","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Elena Castro","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Fabian Ortiz","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Gabriela Luna","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Hector Vega","to":"Grupo ISC","relationType":"pertenece_a"}]}
+  ->  {"relations":[{"from":"Ana Torres","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Bruno Salas","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Carla Mendez","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Diego Ruiz","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Elena Castro","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Fabian Ortiz","to":"Grupo ISC","...
+CALL  mcp__memory__search_nodes  {"query":"No aprueba"}
+  ->  {"entities":[{"name":"Diego Ruiz","entityType":"alumno","observations":["Matricula: A004","Promedio final: 5.50","No aprueba"]},{"name":"Hector Vega","entityType":"alumno","observations":["Matricula: A008","Promedio final: 5.33","No aprueba"]}],"relations":[{"from":"Diego Ruiz","to":"Grupo ISC","relationType":"pertenece_a"},{"from":"Hector Vega","to":"Grupo ISC","relationType":"pertenece_a"}]}
+CALL  mcp__memory__read_graph  {}
+  ->  {"entities":[{"name":"Ana Torres","entityType":"alumno","observations":["Matricula: A001","Promedio final: 9.00","Aprueba"]},{"name":"Bruno Salas","entityType":"alumno","observations":["Matricula: A002","Promedio final: 6.17","Aprueba"]},{"name":"Carla Mendez","entityType":"alumno","observations":["Matricula: A003","Promedio final: 9.50","Aprueba"]},{"name":"Diego Ruiz","entityType":"alumno","obse...
+CALL  mcp__filesystem__write_file  {"path":"C:\\Users\\josue\\practica1-mcp\\salida\\memoria_grafo.md","content":"# Grafo de conocimiento (MCP memory)\n\nFuente: `datos/calificaciones.csv`. Promedio final = media de los 3 parciales.\nCriterio de aprobación: promedio \u003e= 6.0.\n\n## Entidades (9)\n\n| Nombre | Tipo | Observaciones |\n|--------|------|---------------|\n| Ana Torres | alumno | Matricula: A001; Promedio final: 9.00; Aprueba |\n| Bruno Salas | alumno | Matricula: A002; Promedio final: 6.17; Aprueba |\n| Carla Mendez | alumno | Matricula: A003; Promedio final: 9.50; Aprueba |\n| Diego Ruiz | alumno | Matricula: A004; Promedio final: 5.50; No aprueba |\n| Elena Castro | alumno | Matricula: A005; Promedio final: 8.17; Aprueba |\n| Fabian Ortiz | alumno | Matricula: A006; Promedio final: 6.83; Aprueba |\n| Gabriela Luna | alumno | Matricula: A007; Promedio final: 9.50; Aprueba |\n| Hector Vega | alumno | Matricula: A008; Promedio final: 5.33; No aprueba |\n| Grupo ISC | grupo | Grupo de Ingenieria en Sistemas Computacionales; 8 alumnos |\n\n## Relaciones (8)\n\n| Desde | Relación | Hacia |\n|-------|----------|-------|\n| Ana Torres | pertenece_a | Grupo ISC |\n| Bruno Salas | pertenece_a | Grupo ISC |\n| Carla Mendez | pertenece_a | Grupo ISC |\n| Diego Ruiz | pertenece_a | Grupo ISC |\n| Elena Castro | pertenece_a | Grupo ISC |\n| Fabian Ortiz | pertenece_a | Grupo ISC |\n| Gabriela Luna | pertenece_a | Grupo ISC |\n| Hector Vega | pertenece_a | Grupo ISC |\n\n## Resultado de la búsqueda `search_nodes(\"No aprueba\")`\n\n2 nodos encontrados:\n\n- **Diego Ruiz** (A004): promedio 5.50\n- **Hector Vega** (A008): promedio 5.33\n\nLos dos se relacionan con **Grupo ISC** mediante `pertenece_a`.\n"}
+  ->  {"content":"Successfully wrote to C:\\Users\\josue\\practica1-mcp\\salida\\memoria_grafo.md"}
+
+RESPUESTA FINAL (34.5 s):
+Terminé los 5 pasos. El grafo tiene 9 entidades y 8 relaciones, y el resumen está en `salida/memoria_grafo.md`.
+
+**Quiénes no aprueban** (según la búsqueda "No aprueba"):
+- Diego Ruiz (A004), promedio 5.50
+- Hector Vega (A008), promedio 5.33
+
+El promedio final es la media de los tres parciales. Tomé como criterio de aprobación un promedio de 6.0 o más, el mismo que aparece en `salida/reporte.md`, porque las instrucciones no lo indicaban. Con un criterio de 7.0 tampoco aprobarían Bruno Salas (6.17) ni Fabian Ortiz (6.83).
+
+**Herramientas usadas:**
+- **filesystem:**
+  - `read_text_file` para leer `datos/calificaciones.csv` y `salida/reporte.md` (de este saqué el criterio).
+  - `directory_tree` para ver la estructura del proyecto.
+  - `write_file` para escribir el resumen.
+- **memory:**
+  - `create_entities`: los 8 alumnos con su matrícula, promedio con dos decimales y si aprueban, más "Grupo ISC" de tipo grupo.
+  - `create_relations`: una relación `pertenece_a` de cada alumno hacia el grupo.
+  - `search_nodes("No aprueba")`: la búsqueda del paso 4.
+  - `read_graph`: leí el grafo completo para el resumen.
+
+También intenté leer un `CLAUDE.md` en la raíz para buscar el criterio, pero ese archivo no existe.
