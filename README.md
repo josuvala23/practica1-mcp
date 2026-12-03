@@ -33,7 +33,7 @@ Arquitectura: Claude Code es el **host**. Dentro de él hay un **cliente MCP** p
 ### Pasos para reproducir desde cero
 1. Clona el repositorio y entra a la carpeta:
    ```powershell
-   git clone https://github.com/TU_USUARIO/practica1-mcp.git
+   git clone https://github.com/josuvala23/practica1-mcp.git
    cd practica1-mcp
    ```
 2. **Cambia la ruta del servidor filesystem.** En `.mcp.json` la ruta es la de mi equipo (`C:\\Users\\josue\\practica1-mcp`). Sustitúyela por la ruta absoluta de tu carpeta, con las barras invertidas dobles. También puedes regenerarla desde la carpeta con PowerShell:
